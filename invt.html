@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✨ AI Invitation Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Amiri&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#d97706', light: '#fbbf24', dark: '#92400e' },
+            secondary: { DEFAULT: '#e11d48', light: '#fb7185', dark: '#9f1239' },
+          },
+          fontFamily: {
+            script: ['Great Vibes', 'cursive'],
+            elegant: ['Playfair Display', 'serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            fadeIn: {
+              'from': { opacity: '0', transform: 'translateY(20px)' },
+              'to': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideUp: {
+              'from': { opacity: '0', transform: 'translateY(40px)' },
+              'to': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .gradient-bg { background: linear-gradient(135deg, #fffbeb 0%, #fff1f2 50%, #fffbeb 100%); }
+    [contenteditable="true"]:hover { outline: 2px dashed #fbbf24; cursor: text; background: rgba(251, 191, 36, 0.1); border-radius: 4px; }
+    [contenteditable="true"]:focus { outline: 2px solid #f59e0b; background: rgba(251, 191, 36, 0.2); border-radius: 4px; }
+    .hidden-section { display: none; }
+    .active-section { display: block; }
+    .scroll-smooth { scroll-behavior: smooth; }
+    
+    /* Loading Spinner */
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #d97706;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen scroll-smooth">
+
+  <!-- ==================== LANDING PAGE (FORM) ==================== -->
+  <div id="landingPage" class="active-section">
+    <!-- Header -->
+    <header class="py-6 px-6 border-b border-amber-200/50 bg-white/50 backdrop-blur">
+      <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+            <i class="fas fa-heart text-white"></i>
+          </div>
+          <h1 class="text-xl font-bold text-gray-800">AI Invitation Generator</h1>
+        </div>
+        <i class="fas fa-sparkles text-amber-500"></i>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="max-w-4xl mx-auto px-6 py-12">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-elegant text-gray-800 mb-4">Create Beautiful Invitations</h2>
+        <p class="text-gray-600 text-lg">AI-powered personalized invitations with live shareable links</p>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="flex justify-center mb-8">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 text-primary">
+            <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">1</div>
+            <span class="font-medium">Event Details</span>
+          </div>
+          <div class="w-12 h-0.5 bg-gray-300"></div>
+          <div class="flex items-center gap-2 text-gray-400" id="step2Indicator">
+            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">2</div>
+            <span class="font-medium">Preview & Publish</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Event Form -->
+      <div id="step1" class="bg-white rounded-2xl shadow-lg p-8 space-y-6">
+        <h3 class="text-2xl font-elegant text-gray-800 mb-4">Event Information</h3>
+        
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Event Type *</label>
+            <select id="eventType" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="Wedding">Wedding</option>
+              <option value="Engagement">Engagement</option>
+              <option value="Birthday">Birthday</option>
+              <option value="Anniversary">Anniversary</option>
+              <option value="Graduation">Graduation</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Theme *</label>
+            <select id="theme" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="minimalist">Minimalist</option>
+              <option value="elegant">Elegant</option>
+              <option value="modern">Modern</option>
+              <option value="floral">Floral</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Host Names *</label>
+          <input type="text" id="hostNames" placeholder="e.g., John & Jane" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"/>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Date & Time *</label>
+            <input type="datetime-local" id="dateTime" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"/>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Tone *</label>
+            <select id="tone" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="formal">Formal</option>
+              <option value="casual">Casual</option>
+              <option value="poetic">Poetic</option>
+              <option value="elegant">Elegant</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Venue Name *</label>
+          <input type="text" id="venueName" placeholder="e.g., Grand Ballroom Hotel" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"/>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Venue Address *</label>
+          <textarea id="venueAddress" rows="3" placeholder="Full address" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Google Maps Link</label>
+          <input type="url" id="mapsLink" placeholder="https://maps.google.com/..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"/>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Dress Code *</label>
+          <input type="text" id="dressCode" placeholder="e.g., Formal, Casual, Traditional" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"/>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Language *</label>
+            <select id="language" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="id">Bahasa Indonesia</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Background Music</label>
+            <select id="music" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="wedding1">Wedding Song 1</option>
+              <option value="wedding2">Wedding Song 2</option>
+              <option value="instrumental">Instrumental</option>
+              <option value="none">No Music</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="generateAIContent()" class="w-full py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-lg transition-shadow flex items-center justify-center gap-2">
+          <i class="fas fa-sparkles"></i>
+          <span>Generate AI Content</span>
+        </button>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden text-center py-8">
+          <div class="spinner mx-auto mb-4"></div>
+          <p class="text-gray-600">AI is generating your invitation content...</p>
+        </div>
+      </div>
+
+      <!-- Step 2: Preview & Guest List -->
+      <div id="step2" class="hidden-section space-y-8">
+        <!-- Variation Selector -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="text-2xl font-elegant text-gray-800 mb-4">Choose Your Style</h3>
+          <div class="grid md:grid-cols-3 gap-4" id="variationContainer">
+            <!-- Variations will be injected here -->
+          </div>
+        </div>
+
+        <!-- Guest List Input -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="text-2xl font-elegant text-gray-800 mb-4">Guest List</h3>
+          <p class="text-gray-600 mb-4">Enter one name per line. Each guest will get a personalized link.</p>
+          <textarea id="guestList" rows="8" placeholder="Bapak Ahmad Santoso&#10;Ibu Siti Nurhaliza&#10;Sdr. Budi Pratama&#10;Sdri. Dewi Lestari" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent font-mono text-sm"></textarea>
+          <p class="text-sm text-gray-500 mt-2" id="guestCount">0 guests</p>
+        </div>
+
+        <!-- Preview Button -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="text-2xl font-elegant text-gray-800 mb-4">Preview Invitation</h3>
+          <div id="previewContainer" class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center text-gray-400">
+            <i class="fas fa-eye text-4xl mb-2"></i>
+            <p>Preview will appear here</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4">
+          <button onclick="goToStep1()" class="flex-1 py-4 border-2 border-primary text-primary rounded-xl font-semibold hover:bg-amber-50 transition-colors">
+            Back
+          </button>
+          <button onclick="publishInvitation()" class="flex-1 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-lg transition-shadow flex items-center justify-center gap-2">
+            <i class="fas fa-paper-plane"></i>
+            <span>Publish Invitation</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SUCCESS PAGE (LINKS) ==================== -->
+  <div id="successPage" class="hidden-section">
+    <div class="min-h-screen bg-gradient-to-br from-amber-50 to-rose-50 py-12 px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
+          <h1 class="text-4xl font-elegant text-gray-800 mb-4">Invitation Published!</h1>
+          <p class="text-gray-600">Your invitation is live. Share the personalized links with your guests.</p>
+        </div>
+
+        <!-- Main Link -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+          <h2 class="text-2xl font-elegant text-gray-800 mb-6">Main Invitation Link</h2>
+          <div class="flex gap-2">
+            <input type="text" id="mainLink" readonly class="flex-1 px-4 py-3 border rounded-lg bg-gray-50 text-sm"/>
+            <button onclick="copyToClipboard('mainLink')" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Guest Links -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+          <h2 class="text-2xl font-elegant text-gray-800 mb-6">
+            Personalized Guest Links (<span id="totalGuests">0</span>)
+          </h2>
+          
+          <div class="space-y-3 max-h-96 overflow-y-auto" id="guestLinksContainer">
+            <!-- Guest links will be injected here -->
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-8 flex gap-4 justify-center">
+          <button onclick="window.print()" class="px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-colors flex items-center gap-2">
+            <i class="fas fa-print"></i>
+            Print Links
+          </button>
+          <button onclick="location.reload()" class="px-6 py-3 border-2 border-primary text-primary rounded-lg hover:bg-amber-50 transition-colors flex items-center gap-2">
+            <i class="fas fa-plus"></i>
+            Create New
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INVITATION PAGE (GUEST VIEW) ==================== -->
+  <div id="invitationPage" class="hidden-section">
+    <!-- Opening Page -->
+    <div id="openingPage" class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+      <div class="w-28 h-28 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-2xl animate-float">
+        <i class="fas fa-heart text-white text-4xl"></i>
+      </div>
+      
+      <div class="space-y-4 mt-8">
+        <p class="text-primary font-medium tracking-widest">YOU'RE INVITED</p>
+        <h1 class="text-5xl md:text-7xl font-script text-gray-800" id="openingHeadline">John & Jane</h1>
+        
+        <div class="pt-8 space-y-2">
+          <p class="text-gray-600">Dear</p>
+          <p class="text-2xl font-semibold text-gray-800" id="openingGuestName">Guest Name</p>
+        </div>
+      </div>
+
+      <button onclick="openInvitation()" class="mt-8 px-8 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-medium shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+        🌸 Open Invitation
+      </button>
+      
+      <p class="text-sm text-gray-500 pt-8">✨ AI-Powered Invitation</p>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <div id="mainInvitation" class="hidden-section">
+      <!-- Music Control -->
+      <button onclick="toggleMusic()" class="fixed top-4 right-4 z-50 p-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-shadow">
+        <i class="fas fa-volume-up text-primary" id="musicIcon"></i>
+      </button>
+
+      <!-- Share Button -->
+      <button onclick="shareInvitation()" class="fixed top-4 left-4 z-50 p-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-shadow">
+        <i class="fas fa-share-alt text-primary"></i>
+      </button>
+
+      <!-- Hero Section -->
+      <section class="min-h-screen flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+        <p class="text-primary font-medium tracking-widest mb-4" contenteditable="true">THE WEDDING OF</p>
+        <h1 class="text-6xl md:text-8xl font-script text-gray-800" id="heroName1" contenteditable="true">John</h1>
+        <p class="text-4xl text-primary my-2" contenteditable="true">&</p>
+        <h1 class="text-6xl md:text-8xl font-script text-gray-800" id="heroName2" contenteditable="true">Jane</h1>
+        
+        <div class="pt-12 max-w-md">
+          <p class="text-gray-600 mb-4" contenteditable="true">Assalamualaikum Wr.Wb</p>
+          <p class="text-gray-700 leading-relaxed" contenteditable="true" id="heroSubheadline">
+            Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada acara pernikahan kami
+          </p>
+        </div>
+
+        <div class="pt-12 animate-float">
+          <i class="fas fa-chevron-down text-primary text-2xl"></i>
+        </div>
+      </section>
+
+      <!-- Quran Verse (Optional) -->
+      <section class="py-16 px-6 bg-white text-center" id="quranSection">
+        <p class="text-2xl md:text-3xl arabic text-gray-800 leading-loose" contenteditable="true">
+          وَمِنْ كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُوْنَ
+        </p>
+        <p class="text-gray-600 italic mt-4" contenteditable="true">"Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat (kebesaran Allah)"</p>
+        <p class="text-primary font-medium mt-2" contenteditable="true">(Q.S Az-Zariyat : 49)</p>
+      </section>
+
+      <!-- Couple Section -->
+      <section class="py-16 px-6">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
+          <div class="text-center space-y-4">
+            <div class="w-56 h-56 mx-auto rounded-full overflow-hidden shadow-2xl border-4 border-amber-200 bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center">
+              <i class="fas fa-user text-6xl text-amber-600"></i>
+            </div>
+            <h3 class="text-2xl font-elegant text-gray-800" contenteditable="true" id="groomName">Fitrah Khairunnas, S.Ag</h3>
+            <p class="text-gray-600" contenteditable="true">Putra Pertama dari</p>
+            <p class="text-gray-700 font-medium" contenteditable="true">Bapak Hanafi (alm) & Ibu Alawiyah</p>
+          </div>
+          <div class="text-center space-y-4">
+            <div class="w-56 h-56 mx-auto rounded-full overflow-hidden shadow-2xl border-4 border-rose-200 bg-gradient-to-br from-rose-100 to-rose-200 flex items-center justify-center">
+              <i class="fas fa-user text-6xl text-rose-600"></i>
+            </div>
+            <h3 class="text-2xl font-elegant text-gray-800" contenteditable="true" id="brideName">Iftah Hamidatussa'adah, S.Hum</h3>
+            <p class="text-gray-600" contenteditable="true">Putri Pertama dari</p>
+            <p class="text-gray-700 font-medium" contenteditable="true">Bapak Sobirin & Ibu Suciati</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Details -->
+      <section class="py-16 px-6 bg-gradient-to-br from-amber-100 to-rose-100 text-center">
+        <h2 class="text-4xl font-elegant text-gray-800 mb-8" contenteditable="true" id="eventTitle">Ngunduh Mantu</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <i class="fas fa-calendar text-4xl text-primary mb-3"></i>
+            <p class="text-xl font-semibold text-gray-800" id="eventDate" contenteditable="true">Sabtu, 5 Juli 2025</p>
+            <p class="text-gray-600" id="eventTime" contenteditable="true">10:00 WIB - Selesai</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <i class="fas fa-map-marker-alt text-4xl text-secondary mb-3"></i>
+            <p class="font-semibold text-gray-800" id="eventVenue" contenteditable="true">Kediaman Pria</p>
+            <p class="text-gray-600 text-sm" id="eventAddress" contenteditable="true">Jakarta Barat</p>
+          </div>
+        </div>
+
+        <a id="mapsButton" href="#" target="_blank" class="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-green-600 text-white rounded-full hover:bg-green-700 transition">
+          <i class="fas fa-map"></i> Buka Google Maps
+        </a>
+      </section>
+
+      <!-- Countdown -->
+      <section class="py-16 px-6 text-center">
+        <h3 class="text-2xl font-elegant mb-8 text-gray-800" contenteditable="true">Menuju Hari Bahagia</h3>
+        <div class="grid grid-cols-4 gap-4 max-w-3xl mx-auto">
+          <div class="bg-white rounded-2xl shadow-lg p-4">
+            <p class="text-3xl font-bold text-primary" id="countdownDays">00</p>
+            <p class="text-gray-600 text-sm" contenteditable="true">Hari</p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-lg p-4">
+            <p class="text-3xl font-bold text-primary" id="countdownHours">00</p>
+            <p class="text-gray-600 text-sm" contenteditable="true">Jam</p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-lg p-4">
+            <p class="text-3xl font-bold text-primary" id="countdownMinutes">00</p>
+            <p class="text-gray-600 text-sm" contenteditable="true">Menit</p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-lg p-4">
+            <p class="text-3xl font-bold text-primary" id="countdownSeconds">00</p>
+            <p class="text-gray-600 text-sm" contenteditable="true">Detik</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gift Section -->
+      <section class="py-16 px-6 text-center bg-gradient-to-br from-rose-50 to-amber-50" id="giftSection">
+        <i class="fas fa-gift text-5xl text-primary mb-4"></i>
+        <h2 class="text-3xl font-elegant text-gray-800 mb-4" contenteditable="true">Wedding Gift</h2>
+        <p class="text-gray-600 max-w-md mx-auto mb-6" contenteditable="true">Terima kasih atas doa dan hadiah indah Anda</p>
+        
+        <div class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-lg space-y-4">
+          <p class="font-semibold text-gray-800" contenteditable="true">Bank Syariah Indonesia</p>
+          <div class="flex items-center justify-center gap-2">
+            <p class="text-2xl font-bold text-primary" contenteditable="true" id="accountNumber">7279434441</p>
+            <button onclick="copyToClipboard('accountNumber')" class="p-2 hover:bg-gray-100 rounded">
+              <i class="fas fa-copy text-gray-600"></i>
+            </button>
+          </div>
+          <p class="text-gray-600 text-sm" contenteditable="true">An. Iftah Hamidatussa'adah</p>
+        </div>
+      </section>
+
+      <!-- RSVP Form -->
+      <section class="py-16 px-6">
+        <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl p-8 space-y-6">
+          <div class="text-center space-y-2">
+            <i class="fas fa-envelope text-4xl text-rose-600"></i>
+            <h2 class="text-2xl font-elegant text-gray-800">RSVP & Ucapan</h2>
+            <p class="text-gray-600">Konfirmasi kehadiran dan kirim ucapan</p>
+          </div>
+
+          <form onsubmit="submitRSVP(event)" class="space-y-4">
+            <input type="text" id="rsvpName" placeholder="Nama Anda" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"/>
+            <select id="rsvpStatus" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="attending">✓ Akan Hadir</option>
+              <option value="not-attending">✗ Tidak Bisa Hadir</option>
+              <option value="maybe">? Mungkin</option>
+            </select>
+            <textarea id="rsvpMessage" placeholder="Tulis ucapan..." rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-lg transition-shadow">
+              Kirim RSVP
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Closing -->
+      <section class="py-16 px-6 text-center bg-gradient-to-br from-amber-100 to-rose-100">
+        <p class="text-gray-700 max-w-2xl mx-auto leading-relaxed" contenteditable="true">
+          Merupakan suatu kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do'a restu.
+        </p>
+        <p class="text-gray-700 mt-6" contenteditable="true">Atas kehadiran dan do'anya kami ucapkan terima kasih.</p>
+        <p class="text-gray-700" contenteditable="true">Kami yang berbahagia</p>
+        
+        <h2 class="text-5xl font-script text-gray-800 mt-6" id="closingNames" contenteditable="true">John & Jane</h2>
+        
+        <div class="pt-12">
+          <button onclick="shareInvitation()" class="inline-flex items-center gap-2 px-6 py-3 bg-green-600 text-white rounded-full hover:bg-green-700">
+            <i class="fas fa-share-alt"></i> Bagikan Undangan
+          </button>
+          <p class="text-sm text-gray-500 mt-4">✨ Created with AI Invitation Generator</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ==================== STATE MANAGEMENT ====================
+    let invitationData = {};
+    let selectedVariation = 0;
+    let variations = [];
+    let guestLinks = [];
+    let invitationSlug = '';
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      checkURLForInvitation();
+      initGuestListCounter();
+    });
+
+    // Check if URL contains invitation parameters
+    function checkURLForInvitation() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const slug = urlParams.get('invite');
+      const guest = urlParams.get('to');
+      
+      if (slug && guest) {
+        showInvitationPage(slug, decodeURIComponent(guest));
+      }
+    }
+
+    // ==================== FORM HANDLING ====================
+    function initGuestListCounter() {
+      const textarea = document.getElementById('guestList');
+      if (textarea) {
+        textarea.addEventListener('input', () => {
+          const lines = textarea.value.split('\n').filter(line => line.trim());
+          document.getElementById('guestCount').textContent = `${lines.length} guests`;
+        });
+      }
+    }
+
+    async function generateAIContent() {
+      // Validate form
+      const requiredFields = ['eventType', 'hostNames', 'dateTime', 'venueName', 'venueAddress', 'dressCode'];
+      for (const field of requiredFields) {
+        const value = document.getElementById(field).value;
+        if (!value) {
+          alert(`Please fill in ${field}`);
+          return;
+        }
+      }
+
+      // Show loading
+      document.getElementById('loadingState').classList.remove('hidden');
+
+      // Simulate AI generation (in production, call API)
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Generate variations (simulated)
+      const hostNames = document.getElementById('hostNames').value;
+      const language = document.getElementById('language').value;
+
+      variations = [
+        {
+          hero: {
+            headline: hostNames,
+            subheadline: language === 'id' 
+              ? 'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami'
+              : 'By the grace of Allah, we invite you to celebrate our wedding'
+          },
+          event: {
+            title: language === 'id' ? 'Akad & Resepsi' : 'Wedding Ceremony',
+            date: formatDate(document.getElementById('dateTime').value),
+            venue: document.getElementById('venueName').value,
+            address: document.getElementById('venueAddress').value,
+          },
+          style: 'elegant'
+        },
+        {
+          hero: {
+            headline: `The Wedding of ${hostNames}`,
+            subheadline: language === 'id'
+              ? 'Kasih yang abadi dimulai dari janji suci. Mari saksikan momen bahagia kami.'
+              : 'Eternal love begins with sacred vows. Join us for our special day.'
+          },
+          event: {
+            title: language === 'id' ? 'Walimatul Ursy' : 'Wedding Reception',
+            date: formatDate(document.getElementById('dateTime').value),
+            venue: document.getElementById('venueName').value,
+            address: document.getElementById('venueAddress').value,
+          },
+          style: 'modern'
+        },
+        {
+          hero: {
+            headline: hostNames,
+            subheadline: language === 'id'
+              ? 'Dalam rangka membangun keluarga yang sakinah, mawaddah, warahmah, kami mohon doa restu Bapak/Ibu/Saudara/i'
+              : 'Building a family with love and mercy, we humbly request your prayers and blessings'
+          },
+          event: {
+            title: language === 'id' ? 'Pernikahan' : 'Marriage Ceremony',
+            date: formatDate(document.getElementById('dateTime').value),
+            venue: document.getElementById('venueName').value,
+            address: document.getElementById('venueAddress').value,
+          },
+          style: 'minimalist'
+        }
+      ];
+
+      // Render variations
+      renderVariations();
+
+      // Hide loading, show step 2
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('step1').classList.add('hidden-section');
+      document.getElementById('step2').classList.remove('hidden-section');
+      document.getElementById('step2Indicator').classList.remove('text-gray-400');
+      document.getElementById('step2Indicator').classList.add('text-primary');
+      document.querySelector('#step2Indicator div').classList.remove('bg-gray-200');
+      document.querySelector('#step2Indicator div').classList.add('bg-primary', 'text-white');
+    }
+
+    function renderVariations() {
+      const container = document.getElementById('variationContainer');
+      container.innerHTML = variations.map((v, idx) => `
+        <div onclick="selectVariation(${idx})" class="p-4 rounded-xl border-2 cursor-pointer transition-all ${
+          selectedVariation === idx ? 'border-primary bg-amber-50' : 'border-gray-200 hover:border-primary'
+        }">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center ${
+              selectedVariation === idx ? 'bg-primary text-white' : 'bg-gray-200'
+            }">
+              ${idx + 1}
+            </div>
+            <span class="font-medium text-gray-700">Variation ${idx + 1}</span>
+          </div>
+          <p class="text-sm text-gray-600 line-clamp-3">${v.hero.headline}</p>
+          <p class="text-xs text-primary mt-2">${v.style}</p>
+        </div>
+      `).join('');
+    }
+
+    function selectVariation(idx) {
+      selectedVariation = idx;
+      renderVariations();
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const container = document.getElementById('previewContainer');
+      const v = variations[selectedVariation];
+      
+      container.innerHTML = `
+        <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+          <p class="text-primary font-medium tracking-widest mb-2">PREVIEW</p>
+          <h2 class="text-3xl font-script text-gray-800 mb-4">${v.hero.headline}</h2>
+          <p class="text-gray-600 mb-4">${v.hero.subheadline}</p>
+          <div class="border-t pt-4">
+            <p class="font-semibold">${v.event.title}</p>
+            <p class="text-gray-600">${v.event.date}</p>
+            <p class="text-gray-600">${v.event.venue}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function goToStep1() {
+      document.getElementById('step1').classList.remove('hidden-section');
+      document.getElementById('step2').classList.add('hidden-section');
+      document.getElementById('step2Indicator').classList.add('text-gray-400');
+      document.getElementById('step2Indicator').classList.remove('text-primary');
+    }
+
+    // ==================== PUBLISH ====================
+    function publishInvitation() {
+      const guestListText = document.getElementById('guestList').value;
+      const guests = guestListText.split('\n').filter(line => line.trim());
+
+      if (guests.length === 0) {
+        alert('Please enter at least one guest name');
+        return;
+      }
+
+      // Generate invitation slug
+      invitationSlug = generateSlug(32);
+
+      // Generate guest links
+      guestLinks = guests.map(guest => ({
+        name: guest.trim(),
+        slug: generateSlug(guest.trim()),
+        link: `${window.location.origin}${window.location.pathname}?invite=${invitationSlug}&to=${encodeURIComponent(guest.trim())}`
+      }));
+
+      // Store data
+      invitationData = {
+        slug: invitationSlug,
+        ...getFormData(),
+        variation: variations[selectedVariation],
+        guests: guestLinks
+      };
+
+      // Save to localStorage
+      localStorage.setItem('invitation_' + invitationSlug, JSON.stringify(invitationData));
+
+      // Show success page
+      showSuccessPage();
+    }
+
+    function showSuccessPage() {
+      document.getElementById('landingPage').classList.add('hidden-section');
+      document.getElementById('successPage').classList.remove('hidden-section');
+
+      // Set main link
+      const mainLink = `${window.location.origin}${window.location.pathname}?invite=${invitationSlug}&to=Guest`;
+      document.getElementById('mainLink').value = mainLink;
+      document.getElementById('totalGuests').textContent = guestLinks.length;
+
+      // Render guest links
+      const container = document.getElementById('guestLinksContainer');
+      container.innerHTML = guestLinks.map((guest, idx) => `
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+          <i class="fas fa-link text-primary flex-shrink-0"></i>
+          <span class="flex-1 text-gray-700 font-medium">${guest.name}</span>
+          <input type="text" value="${guest.link}" readonly class="flex-1 px-3 py-2 text-sm border rounded bg-white"/>
+          <button onclick="copyToClipboardInput(this.previousElementSibling)" class="px-4 py-2 bg-primary text-white rounded hover:bg-primary-dark transition-colors">
+            <i class="fas fa-copy"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== INVITATION PAGE ====================
+    function showInvitationPage(slug, guestName) {
+      document.getElementById('landingPage').classList.add('hidden-section');
+      document.getElementById('successPage').classList.add('hidden-section');
+      document.getElementById('invitationPage').classList.remove('hidden-section');
+
+      // Load invitation data
+      const data = JSON.parse(localStorage.getItem('invitation_' + slug) || '{}');
+      
+      if (data.variation) {
+        // Populate invitation content
+        document.getElementById('openingHeadline').textContent = data.variation.hero.headline.split('&')[0] || data.hostNames;
+        document.getElementById('openingGuestName').textContent = guestName;
+        
+        document.getElementById('heroName1').textContent = data.hostNames.split('&')[0] || 'John';
+        document.getElementById('heroName2').textContent = data.hostNames.split('&')[1] || 'Jane';
+        document.getElementById('heroSubheadline').textContent = data.variation.hero.subheadline;
+        
+        document.getElementById('eventTitle').textContent = data.variation.event.title;
+        document.getElementById('eventDate').textContent = data.variation.event.date;
+        document.getElementById('eventVenue').textContent = data.variation.event.venue;
+        document.getElementById('eventAddress').textContent = data.variation.event.address;
+        
+        document.getElementById('closingNames').textContent = data.hostNames;
+
+        // Set maps link
+        if (data.mapsLink) {
+          document.getElementById('mapsButton').href = data.mapsLink;
+        } else {
+          document.getElementById('mapsButton').style.display = 'none';
+        }
+
+        // Start countdown
+        startCountdown(data.dateTime);
+      }
+
+      // Store current guest name
+      sessionStorage.setItem('currentGuest', guestName);
+    }
+
+    function openInvitation() {
+      document.getElementById('openingPage').classList.add('hidden-section');
+      document.getElementById('mainInvitation').classList.remove('hidden-section');
+      
+      // Play music
+      const audio = document.getElementById('bgMusic');
+      audio.volume = 0.3;
+      audio.play().catch(e => console.log('Audio play blocked:', e));
+    }
+
+    // ==================== COUNTDOWN ====================
+    function startCountdown(dateTime) {
+      const target = new Date(dateTime).getTime();
+
+      setInterval(() => {
+        const now = new Date().getTime();
+        const distance = target - now;
+
+        if (distance > 0) {
+          document.getElementById('countdownDays').textContent = String(Math.floor(distance / (1000*60*60*24))).padStart(2, '0');
+          document.getElementById('countdownHours').textContent = String(Math.floor((distance % (1000*60*60*24)) / (1000*60*60))).padStart(2, '0');
+          document.getElementById('countdownMinutes').textContent = String(Math.floor((distance % (1000*60*60)) / (1000*60))).padStart(2, '0');
+          document.getElementById('countdownSeconds').textContent = String(Math.floor((distance % (1000*60)) / 1000)).padStart(2, '0');
+        }
+      }, 1000);
+    }
+
+    // ==================== MUSIC CONTROL ====================
+    let isMuted = false;
+    function toggleMusic() {
+      const audio = document.getElementById('bgMusic');
+      const icon = document.getElementById('musicIcon');
+      
+      if (isMuted) {
+        audio.play();
+        icon.className = 'fas fa-volume-up text-primary';
+      } else {
+        audio.pause();
+        icon.className = 'fas fa-volume-mute text-gray-400';
+      }
+      isMuted = !isMuted;
+    }
+
+    // ==================== UTILITIES ====================
+    function getFormData() {
+      return {
+        eventType: document.getElementById('eventType').value,
+        hostNames: document.getElementById('hostNames').value,
+        dateTime: document.getElementById('dateTime').value,
+        venueName: document.getElementById('venueName').value,
+        venueAddress: document.getElementById('venueAddress').value,
+        mapsLink: document.getElementById('mapsLink').value,
+        dressCode: document.getElementById('dressCode').value,
+        theme: document.getElementById('theme').value,
+        tone: document.getElementById('tone').value,
+        language: document.getElementById('language').value,
+        music: document.getElementById('music').value,
+      };
+    }
+
+    function generateSlug(input, length = 12) {
+      if (typeof input === 'number') {
+        // Generate random slug
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+          result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+      }
+      
+      // Generate from text
+      const slug = input.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+      
+      const suffix = generateSlug(6);
+      return `${slug}-${suffix}`;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      return date.toLocaleDateString('id-ID', options);
+    }
+
+    function copyToClipboard(elementId) {
+      const element = document.getElementById(elementId);
+      navigator.clipboard.writeText(element.value);
+      showToast('✓ Link copied!');
+    }
+
+    function copyToClipboardInput(input) {
+      navigator.clipboard.writeText(input.value);
+      showToast('✓ Link copied!');
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-pulse';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2000);
+    }
+
+    function shareInvitation() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'You\'re Invited!',
+          text: `${sessionStorage.getItem('currentGuest') || 'Guest'}, you're invited!`,
+          url: window.location.href,
+        });
+      } else {
+        copyToClipboard('mainLink');
+      }
+    }
+
+    function submitRSVP(e) {
+      e.preventDefault();
+      
+      const rsvpData = {
+        name: document.getElementById('rsvpName').value,
+        status: document.getElementById('rsvpStatus').value,
+        message: document.getElementById('rsvpMessage').value,
+        guestSlug: sessionStorage.getItem('currentGuest'),
+        invitationSlug: invitationSlug,
+        timestamp: new Date().toISOString()
+      };
+
+      // Save to localStorage (in production, send to API)
+      const rsvps = JSON.parse(localStorage.getItem('rsvps_' + invitationSlug) || '[]');
+      rsvps.push(rsvpData);
+      localStorage.setItem('rsvps_' + invitationSlug, JSON.stringify(rsvps));
+
+      showToast('✓ RSVP submitted!');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
